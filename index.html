@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found | ระบบแจ้งของหายภายในวิทยาลัย</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-icon">🔎</span>
+        <span>Lost<span class="blue">&</span>Found</span>
+    </a>
+
+    <nav>
+        <a href="#home">หน้าแรก</a>
+        <a href="#items">รายการสิ่งของ</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+
+    <a href="#report" class="nav-button">+ แจ้งสิ่งของ</a>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">COLLEGE LOST & FOUND</span>
+            <h1>ของหาย ไม่ต้องกังวล<br>
+                <span>เราช่วยคุณตามหา</span>
+            </h1>
+            <p>
+                ระบบแจ้งของหายและของที่พบภายในวิทยาลัย
+                ช่วยให้การติดตามสิ่งของเป็นเรื่องง่ายและรวดเร็ว
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#items" class="primary-button">ค้นหาสิ่งของ</a>
+                <a href="#report" class="outline-button">แจ้งของหาย / พบของ</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="illustration">🎒</div>
+            <div class="floating-card">🔑 กุญแจที่หายไป</div>
+            <div class="floating-card second">📱 โทรศัพท์มือถือ</div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon purple">📦</div>
+            <div>
+                <p>รายการทั้งหมด</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">🔍</div>
+            <div>
+                <p>รายการแจ้งของหาย</p>
+                <h2 id="lostCount">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">🎁</div>
+            <div>
+                <p>รายการพบของ</p>
+                <h2 id="foundCount">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue-bg">✅</div>
+            <div>
+                <p>รายการส่งคืนแล้ว</p>
+                <h2 id="returnedCount">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="items-section" id="items">
+        <div class="section-heading">
+            <div>
+                <span class="tag">LOST & FOUND ITEMS</span>
+                <h2>รายการสิ่งของ</h2>
+                <p>ค้นหาสิ่งของที่หายหรือสิ่งของที่มีผู้พบภายในวิทยาลัย</p>
+            </div>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="searchInput"
+                placeholder="🔎 ค้นหาชื่อสิ่งของ...">
+
+            <select id="filterType">
+                <option value="all">ทั้งหมด</option>
+                <option value="lost">ของหาย</option>
+                <option value="found">ของที่พบ</option>
+            </select>
+
+            <select id="filterStatus">
+                <option value="all">ทุกสถานะ</option>
+                <option value="pending">กำลังติดตาม</option>
+                <option value="returned">ส่งคืนแล้ว</option>
+            </select>
+        </div>
+
+        <div id="itemList" class="item-grid"></div>
+    </section>
+
+    <section class="report-section" id="report">
+        <div class="report-heading">
+            <span class="tag">REPORT AN ITEM</span>
+            <h2>แจ้งของหาย / แจ้งพบของ</h2>
+            <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อให้สามารถติดตามสิ่งของได้ง่ายขึ้น</p>
+        </div>
+
+        <form id="reportForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>ประเภทการแจ้ง <span>*</span></label>
+                    <select id="itemType" required>
+                        <option value="">-- เลือกประเภท --</option>
+                        <option value="lost">แจ้งของหาย</option>
+                        <option value="found">แจ้งพบของ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ชื่อสิ่งของ <span>*</span></label>
+                    <input type="text" id="itemName"
+                        placeholder="เช่น กระเป๋าสตางค์" required>
+                </div>
+
+                <div class="form-group">
+                    <label>สถานที่เกิดเหตุ / พบสิ่งของ <span>*</span></label>
+                    <input type="text" id="itemLocation"
+                        placeholder="เช่น อาคาร 2 ห้อง 301" required>
+                </div>
+
+                <div class="form-group">
+                    <label>วันที่เกิดเหตุ / วันที่พบ <span>*</span></label>
+                    <input type="date" id="itemDate" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>รายละเอียดสิ่งของ</label>
+                    <textarea id="itemDescription" rows="4"
+                        placeholder="กรอกรายละเอียด เช่น สี ยี่ห้อ ลักษณะของสิ่งของ"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>ชื่อผู้แจ้ง <span>*</span></label>
+                    <input type="text" id="reporterName"
+                        placeholder="ชื่อ-นามสกุล" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เบอร์ติดต่อ <span>*</span></label>
+                    <input type="tel" id="reporterPhone"
+                        placeholder="เบอร์โทรศัพท์" required
+                        pattern="[0-9]{9,10}">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>ลิงก์รูปภาพสิ่งของ (ถ้ามี)</label>
+                    <input type="url" id="itemImage"
+                        placeholder="https://example.com/image.jpg">
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                ส่งข้อมูลแจ้งสิ่งของ
+            </button>
+        </form>
+    </section>
+
+    <section class="about-section" id="about">
+        <span class="tag">ABOUT US</span>
+        <h2>เกี่ยวกับเว็บไซต์</h2>
+        <p>
+            เว็บไซต์แจ้งของหายและของที่พบภายในวิทยาลัย
+            จัดทำขึ้นเพื่อเป็นสื่อกลางในการแจ้งข้อมูล
+            ช่วยให้นักศึกษาและบุคลากรสามารถติดตาม
+            และส่งคืนสิ่งของให้แก่เจ้าของได้อย่างสะดวก
+        </p>
+    </section>
+</main>
+
+<footer>
+    <h3>🔎 Lost & Found</h3>
+    <p>เว็บไซต์แจ้งของหายและของที่พบภายในวิทยาลัย</p>
+    <p>© 2026 College Lost & Found Project</p>
+</footer>
+
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <button class="close-button" id="closeModal">×</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
